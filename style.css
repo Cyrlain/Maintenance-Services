@@ -1,0 +1,325 @@
+/* pour toute la page web */
+*{
+    margin: 0; /*Supprimer les marges exterieurs par defaut*/
+    padding: 0; /*Supprimer les marges interieurs par defaut*/
+    font-family: Arial, sans-serif; /*La police globale d'ecriture de la page*/
+    box-sizing: border-box; /*Garder la taile des elements corrects*/
+}
+
+/*L'entete de la page web*/
+header{
+    display: flex; /*Mettre les elements de types bloc sur la meme ligne*/
+    justify-content: space-between; /*Mettre de l'espace entre deux elements*/
+    align-items: center; /*Aligner les elements au centre*/
+    background-color: white; /*couleur de fond de l'entete*/
+    width: 100%; /*l'entete prend toute la largeur de la page*/
+    /*Ajouter un espace interieur (haut et bas, gauche et droite)*/
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 5%;
+    padding-right: 5%;
+    top: 0; /*rattacher ou coller l'entete avec le haut de la page*/
+}
+
+/* Priorites du logo et titre principal */
+/* Logo */
+.logo{
+    display: flex; /*Mettre les elements de types bloc sur la meme ligne*/
+    justify-content: space-between; /*Mettre de l'espace entre deux elements*/
+    align-items: center; /*Aligner les elements au centre*/
+}
+
+/* Titre principal */
+h1{
+    font-weight: bold; /*Mettre les elements du titre principal en gras*/
+    font-size: 30px; /*La taille des elements du titre principal*/
+}
+
+span{
+    color: orange;
+}
+
+/* Proprietes des icones */
+.icone{
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 0;
+    right: 0;
+    padding: 15px 0;
+    gap: 15px;
+}
+
+/* 1ere Section */
+.section{
+    display: block;
+    align-items: center;
+    justify-content: center;
+    background-image: url(M1.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Menu */
+.menu{
+    background-color: black;
+    opacity: 0.8;
+    display: flex;
+    margin: auto;
+    width: 1200px;
+    color: white;
+    justify-content: left;
+    gap: 30px;
+}
+
+/* Bouton Home */
+.Home{
+    background-color: orange;
+    padding: 20px 20px;
+    top: 0;
+}   
+
+/* Navigation */
+nav ul{
+    display: flex;
+    /*Active le mode flexbox : mettre les elements de types bloc sur la meme ligne*/
+    justify-content: space-between;
+    /*Mettre de l'espace entre deux elements*/
+    align-items: center;
+    /*Aligner les elements*/
+    width: 70%;
+    font-size: 5px;
+    list-style: none;
+}
+
+nav ul li{
+    display: inline-block;
+}
+
+nav ul li a{
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 500px;
+    transition: 0.3s;
+    padding: 15px 0;
+}
+
+a:hover{
+    color: orange;  /*choix de la couleur de l'animation au niveau du menuu*/
+    transition: 0.3s; /*le retard d'apparition des couleurs*/
+}
+
+/* Les elements du corps de la 1ere section */
+.form{
+    display: block;
+    text-align: left;
+    color: white;
+    padding-top: 15%;
+    padding-left: 55%;
+}
+
+.form h2{
+    font-size: 30px;
+    padding-bottom: 10px;
+}
+
+.form p{
+    font-size: 20px;
+    padding-bottom: 20px;
+}
+
+.button{
+    color: white;
+    background-color: orange;
+    border: 0;
+    border-radius: 5px;
+    padding: 10px 10px;
+    font-size: 15px;
+}
+
+.button:hover{
+    transition: 0.3s;
+    color: black;
+}
+
+/* Les points a suivre */
+.point{
+    font-size: 70px;
+    font-weight: bold;
+    color: white;
+    padding-top: 11%;
+    padding-left: 48%;
+}
+
+.point:hover{
+    transition: 0.3s;
+    color: black;
+}
+
+/* 2eme section : TITRE BAS */
+.end{
+    background-color: white;
+    text-align: center;
+    padding-top: 50px;
+    padding-bottom: 20px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* Pied de la page web*/
+footer{
+    background-color: black;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+}
+
+/* =====================================================
+   RESPONSIVE TABLETTE
+===================================================== */
+@media screen and (max-width: 992px){
+
+    h1{
+        font-size: 26px;
+    }
+
+    .form h2{
+        font-size: 24px;
+    }
+
+    .form p{
+        font-size: 20px;
+    }
+
+    .point{
+        font-size: 30px;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE MOBILE
+===================================================== */
+@media screen and (max-width: 768px){
+
+    /* ENTETE */
+    header{
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        margin: 10px;
+        margin: 10px 0;
+        width: 100%;
+    }
+
+    /* ICÔNES */
+   .icone{
+       flex-direction: column;
+       text-align: center;
+       gap: 10px;
+    }
+
+    /* 1ere SECTION */
+   .section{
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+        margin: auto;
+        padding: 50px 20px;
+        background-position: center;
+        width: 100%;
+    }
+    
+    /* MENU */
+    .menu{
+        width: 50%;
+        padding: 10px 10px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* NAVIGATION */
+    nav ul{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav ul li a{
+       flex-direction: column;
+       width: 100%;
+       padding: 10px 0;
+    }
+
+    /* BOUTON HOME */
+    .Home{
+        width: 113%;
+    }
+
+    /* ELEMENTS DU CORPS */
+    .form{
+        padding: 40% 10% 0;
+        text-align: center;
+    }
+
+    .form h2{
+        font-size: 22px;
+    }
+
+    .form p{
+        font-size: 18px;
+    }
+
+    /* BOUTON */
+    .button{
+        width: 50%;
+        max-width: 250px;
+        font-size: 16px;
+    }
+
+    /* POINT A SUIVRE */
+    .point{
+        font-size: 60px;
+        padding-left: 5%;
+    }
+
+    /* TITRE BAS */
+    .end{
+        font-size: 20px;
+    }
+
+    /* FOOTER */
+    footer{
+        font-size: 14px;
+        padding: 15px 5px;
+    }
+}
+
+/* =====================================================
+   PETITS TELEPHONES
+===================================================== */
+@media screen and (max-width: 480px){
+
+    h1{
+        font-size: 18px;
+    }
+
+    .form h2{
+        font-size: 13px;
+    }
+
+    .form p{
+        font-size: 10px;
+    }
+
+    nav ul li a{
+        font-size: 10px;
+    }
+
+    .point{
+        font-size: 20px;
+    }
+}
