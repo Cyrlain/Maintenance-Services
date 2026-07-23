@@ -56,7 +56,7 @@ span{
     display: block;
     align-items: center;
     justify-content: center;
-    background-image: url(M1.jpg);
+    background-image: url(images/M1.jpg);
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -142,23 +142,34 @@ a:hover{
     font-size: 15px;
 }
 
+.form a{
+    text-decoration: none;
+}
+
 .button:hover{
     transition: 0.3s;
     color: black;
 }
 
 /* Les points a suivre */
+.section{
+    position: relative;
+}
+
 .point{
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
     font-size: 70px;
     font-weight: bold;
     color: white;
-    padding-top: 11%;
-    padding-left: 48%;
+    padding: 0;
 }
 
 .point:hover{
-    transition: 0.3s;
     color: black;
+    transition: 0.3s;
 }
 
 /* 2eme section : TITRE BAS */
@@ -184,6 +195,10 @@ footer{
 ===================================================== */
 @media screen and (max-width: 992px){
 
+    body{
+        width: 100%;
+    }
+
     h1{
         font-size: 26px;
     }
@@ -198,6 +213,12 @@ footer{
 
     .point{
         font-size: 30px;
+    }
+
+    footer{
+        font-size: 18px;
+        width: 120%;
+        align-items: center;
     }
 }
 
@@ -295,6 +316,7 @@ footer{
     footer{
         font-size: 14px;
         padding: 15px 5px;
+        width: 100%;
     }
 }
 
@@ -322,4 +344,425 @@ footer{
     .point{
         font-size: 20px;
     }
+}
+
+/* =====================================================
+   RESPONSIVE GRANDS ÉCRANS (1600px et plus)
+===================================================== */
+@media screen and (min-width: 1600px){
+
+    /* Largeur générale */
+    .section{
+        min-height: 100vh;
+        background-size: cover;
+        background-position: center;
+        width: 150%;
+    }
+
+    /* Entête */
+    header{
+        padding: 30px 8%;
+        width: 150%;
+    }
+
+    /* Logo */
+    h1{
+        font-size: 42px;
+    }
+
+    /* Icônes */
+    .icone{
+        gap: 30px;
+        font-size: 18px;
+    }
+
+    .icone img{
+        width: 45px;
+    }
+
+    /* Menu */
+    .menu{
+        width: 1500px;
+        gap: 60px;
+        padding: 0 30px;
+    }
+
+    nav ul li a{
+        font-size: 20px;
+        padding: 25px 0;
+    }
+
+    .Home{
+        padding: 25px 30px;
+    }
+
+    /* Contenu principal */
+    .form{
+        padding-top: 14%;
+        padding-left: 58%;
+    }
+
+    .form h2{
+        font-size: 52px;
+    }
+
+    .form p{
+        font-size: 28px;
+    }
+
+    /* Bouton */
+    .button{
+        font-size: 22px;
+        padding: 18px 35px;
+    }
+
+    /* Points */
+    .point{
+        font-size: 100px;
+        padding-top: 10%;
+        padding-left: 49%;
+    }
+
+    /* Section du bas */
+    .end{
+        font-size: 38px;
+        padding: 70px 0 40px;
+    }
+
+    /* Pied de page */
+    footer{
+        font-size: 40px;
+        width: 130%;
+        align-items: center;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE FULL HD (1920px et plus)
+===================================================== */
+
+@media screen and (min-width:1920px){
+
+    /* Entête */
+    header{
+        padding:35px 8%;
+    }
+
+    /* Logo */
+    h1{
+        font-size:48px;
+    }
+
+    /* Icônes */
+    .icone{
+        gap:35px;
+        font-size:20px;
+    }
+
+    .icone img{
+        width:50px;
+    }
+
+    /* Menu */
+    .menu{
+        width:1700px;
+        gap:70px;
+        padding:0 35px;
+    }
+
+    nav ul li a{
+        font-size:22px;
+        padding:28px 0;
+    }
+
+    .Home{
+        padding:28px 35px;
+    }
+
+    /* Section principale */
+    .section{
+        min-height:100vh;
+        background-size:cover;
+        background-position:center;
+    }
+
+    /* Texte principal */
+    .form{
+        padding-top:15%;
+        padding-left:58%;
+    }
+
+    .form h2{
+        font-size:60px;
+        line-height:1.3;
+    }
+
+    .form p{
+        font-size:32px;
+    }
+
+    /* Bouton */
+    .button{
+        font-size:24px;
+        padding:22px 45px;
+    }
+
+    /* Points */
+    .point{
+        font-size:110px;
+    }
+
+    /* Bas de page */
+    .end{
+        font-size:42px;
+        padding:80px 0 45px;
+    }
+
+    footer{
+        font-size:22px;
+        padding:22px 0;
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE 2K / 4K (2560px et plus)
+===================================================== */
+
+@media screen and (min-width:2560px){
+
+    /* Entête */
+    header{
+        padding:45px 10%;
+    }
+
+    /* Logo */
+    h1{
+        font-size:60px;
+    }
+
+    /* Icônes */
+    .icone{
+        gap:45px;
+        font-size:24px;
+    }
+
+    .icone img{
+        width:60px;
+    }
+
+    /* Menu */
+    .menu{
+        width:2100px;
+        gap:90px;
+        padding:0 45px;
+    }
+
+    nav ul li a{
+        font-size:28px;
+        padding:35px 0;
+    }
+
+    .Home{
+        padding:35px 45px;
+    }
+
+    /* Section principale */
+    .section{
+        min-height:100vh;
+    }
+
+    /* Texte principal */
+    .form{
+        padding-top:16%;
+        padding-left:58%;
+    }
+
+    .form h2{
+        font-size:78px;
+        line-height:1.3;
+    }
+
+    .form p{
+        font-size:40px;
+    }
+
+    /* Bouton */
+    .button{
+        font-size:30px;
+        padding:26px 60px;
+    }
+
+    /* Points */
+    .point{
+        font-size:140px;
+    }
+
+    /* Bas de page */
+    .end{
+        font-size:56px;
+        padding:100px 0 60px;
+    }
+
+    footer{
+        font-size:28px;
+        padding:28px 0;
+    }
+
+}
+
+
+/* ==========================================
+   iPad Air (820px à 1180px)
+========================================== */
+
+@media screen and (min-width:820px) and (max-width:1180px){
+
+    header{
+        padding:20px 5%;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    .icone{
+        gap:15px;
+        font-size:14px;
+    }
+
+    .icone img{
+        width:30px;
+    }
+
+    .menu{
+        width:95%;
+        margin:auto;
+        gap:20px;
+    }
+
+    nav ul{
+        width:100%;
+    }
+
+    nav ul li a{
+        font-size:16px;
+    }
+
+    .Home{
+        padding:20px;
+    }
+
+    .section{
+        min-height:100vh;
+    }
+
+    .form{
+        padding-top:28%;
+        padding-left:50%;
+    }
+
+    .form h2{
+        font-size:36px;
+    }
+
+    .form p{
+        font-size:22px;
+    }
+
+    .button{
+        font-size:18px;
+        padding:15px 30px;
+    }
+
+    .point{
+        font-size:70px;
+    }
+
+    .end{
+        font-size:26px;
+    }
+
+    footer{
+        font-size:16px;
+    }
+
+}
+
+/* ==========================================
+   iPad Pro (1194px à 1366px)
+========================================== */
+
+@media screen and (min-width:1194px) and (max-width:1366px){
+
+    header{
+        padding:25px 6%;
+    }
+
+    h1{
+        font-size:34px;
+    }
+
+    .icone{
+        gap:20px;
+        font-size:16px;
+    }
+
+    .icone img{
+        width:35px;
+    }
+
+    .menu{
+        width:95%;
+        margin:auto;
+        gap:30px;
+    }
+
+    nav ul{
+        width:100%;
+    }
+
+    nav ul li a{
+        font-size:18px;
+    }
+
+    .Home{
+        padding:22px 24px;
+    }
+
+    .section{
+        min-height:100vh;
+    }
+
+    .form{
+        padding-top:22%;
+        padding-left:55%;
+    }
+
+    .form h2{
+        font-size:44px;
+    }
+
+    .form p{
+        font-size:24px;
+    }
+
+    .button{
+        font-size:20px;
+        padding:18px 35px;
+    }
+
+    .point{
+        font-size:85px;
+    }
+
+    .end{
+        font-size:32px;
+    }
+
+    footer{
+        font-size:18px;
+    }
+
 }

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="restes.css">
+</head>
+<body>
+
+    <!-- Entete de la page web -->
+    <header>
+        <!-- Logo = titre princial -->
+    <div class="logo">
+        <h1><span>MAINTENANCE</span> SERVICES</h1>
+    </div>
+        
+    <!-- Image d'icone d'appel, numero telephonique et l'email -->
+    <div class="icone">
+        <img src="images/icone appel.png" alt="image de contact" width="30px">
+        <p class="header-contact"><strong>06 789 98 01</strong><br>
+        cyrlainmakalaclaudi@icloud.com
+        </p> 
+
+    <!-- Image d'icone d'adresse, adresse et localisation -->
+        <img src="images/icone adresse 2.png" alt="image d'adresse" width="35px">
+        <p class="header-adresse"><strong>09, Rue mon cher, Massengo, Arr.09 DJIRI</strong><br>
+        République du Congo, Brazzaville</p>
+    </div>
+    </header>
+
+    <!-- 1ere section : le menu de navigation, les elements du corps et les points a suivre -->
+    <section class="section">
+    <!-- Le menu de navigation -->
+        <div> 
+        <nav>
+        <ul class="menu">
+            <li><a href="index.html">Accueil</a></li> 
+            <li><a href="a propos.html">A propos</a></li>
+            <li><a href="services.html">Services</a></li> 
+            <li><a href="images.html">Images</a></li> 
+            <li><a href="blog.html">Blog</a></li>
+            <li class="Home"><a href="contact.html">Contact</a></li>
+        </ul>
+        </nav>
+        </div> <br>
+    
+    <div class="contact-title">
+        <h4>CONTACTEZ-NOUS</h4>
+
+        <h2>Besoin d'une intervention ou d'un devis ?</h2>
+
+        <p>
+            Notre équipe est à votre disposition pour répondre à toutes vos
+            demandes en maintenance industrielle, maintenance des bâtiments
+            et systèmes CVC.
+        </p>
+    </div>
+
+    <div class="contact-container">
+
+        <!-- Informations -->
+
+        <div class="contact-info">
+
+            <h3>Nos coordonnées</h3>
+
+            <div class="info">
+                <h4>📞 Téléphone</h4>
+                <p>+242 06 789 98 01</p>
+            </div>
+
+            <div class="info">
+                <h4>📧 E-mail</h4>
+                <p>cyrlainmakalaclaudi@icloud.com</p>
+            </div>
+
+            <div class="info">
+                <h4>📍 Adresse</h4>
+                <p>
+                    09, Rue Mon Cher<br>
+                    Massengo, Arrondissement 9 Djiri<br>
+                    Brazzaville - République du Congo
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Formulaire -->
+
+        <div class="contact-form">
+
+            <form action="#">
+
+                <div class="input-box">
+                    <label for="nom">Nom complet</label>
+                    <input
+                        type="text"
+                        id="nom"
+                        placeholder="Entrez votre nom complet"
+                        required>
+                </div>
+
+                <div class="input-box">
+                    <label for="email">Adresse e-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="exemple@email.com"
+                        required>
+                </div>
+
+                <div class="input-box">
+                    <label for="telephone">Téléphone</label>
+                    <input
+                        type="tel"
+                        id="telephone"
+                        placeholder="+242 XX XXX XX XX"
+                        required>
+                </div>
+
+                <div class="input-box">
+                    <label for="message">Votre message</label>
+                    <textarea
+                        id="message"
+                        rows="7"
+                        placeholder="Décrivez votre demande..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="contact-btn">
+                    Envoyer le message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Script tidio : assistant IA -->
+
+
+<!-- EmailJS SDK -->
+     <!-- Le SDK c'est le lien de connexion entre notre page web et la gestion des emails -->
+        <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+        <!-- code javascript d'envoi E-mail -->
+        <script>
+            emailjs.init({
+                publicKey: "x4bsQNr6RkAXjVRi9"
+            });// ta clé publique
+
+            document.getElementById("contact-form").addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const form = this;
+
+                // 1️⃣ Envoi à l'ADMIN
+                emailjs.sendForm("service_m2zkdxk", "template_0468zmx", form)
+                    .then(() => {
+                        // 2️⃣ Envoi à l'UTILISATEUR
+                        return emailjs.sendForm("service_m2zkdxk", "template_cg589x3", form);
+                    })
+                    .then(() => {
+                        alert("Message envoyé ! Vous recevrez aussi un email de confirmation");
+                    })
+                    .catch((error) => {
+                        console.log("Status :", error.status);
+                        console.log("Text :", error.text);
+                        console.log(error);
+                        alert(error.text);
+                    });
+            });
+        </script>
+       
+</body>
+</html>

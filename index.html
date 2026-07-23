@@ -6,25 +6,25 @@
     <title>Maintenance services</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
+<body>
     <!-- Entete de la page web -->
     <header>
-        <!-- Logo = titre princial-->
-        <div class="logo">
+        <!-- Logo = titre princial -->
+    <div class="logo">
         <h1><span>MAINTENANCE</span> SERVICES</h1>
-        </div>
+    </div>
         
-    <!-- Image d'icone d'appel, numero telephonique et l'email-->
-     <div class="icone">
-        <img src="icone appel.png" alt="image de contact" width="30px">
-        <p class="contact"><strong>06 789 98 01</strong><br>
+    <!-- Image d'icone d'appel, numero telephonique et l'email -->
+    <div class="icone">
+        <img src="images/icone appel.png" alt="image de contact" width="30px">
+        <p class="header-contact"><strong>06 789 98 01</strong><br>
         cyrlainmakalaclaudi@icloud.com
         </p> 
 
     <!-- Image d'icone d'adresse, adresse et localisation -->
-        <img src="icone adresse 2.png" alt="image d'adresse" width="35px">
-        <p class="adresse"><strong>09, Rue mon cher, Massengo, Arr.09 DJIRI</strong><br>
+        <img src="images/icone adresse 2.png" alt="image d'adresse" width="35px">
+        <p class="header-adresse"><strong>09, Rue mon cher, Massengo, Arr.09 DJIRI</strong><br>
         République du Congo, Brazzaville</p>
     </div>
     </header>
@@ -35,12 +35,12 @@
         <div> 
         <nav>
         <ul class="menu">
-            <li class="Home"><a href="#">Accueil</a></li> 
-            <li><a href="#">A propos</a></li>
-            <li><a href="#">Services</a></li> 
-            <li><a href="#">Images</a></li> 
-            <li><a href="#">Blog</a></li>
-            <li><a href="#">Contact</a></li>
+            <li class="Home"><a href="index.html">Accueil</a></li> 
+            <li><a href="a propos.html">A propos</a></li>
+            <li><a href="services.html">Services</a></li> 
+            <li><a href="images.html">Images</a></li> 
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
         </ul>
         </nav>
         </div>
@@ -49,7 +49,7 @@
         <div class="form">
         <h2><span>Appellez juste</span> (06 789 98 01)</h2>
         <p>Nous sommes toujours prêt à vous servir</p> <br> <br>
-        <button class="button" type="button"" id="button" name="button">En savoir plus</button>
+        <a href="services.html" class="button">En savoir plus</a>
         </div>
 
     <!-- Les points a suivre -->
@@ -68,9 +68,40 @@
     <footer>
         <p>Ce site a été conçu par Cyrlain MAKALA, dans le cadre du cours du SEO,DCLIC-2026</p>
     </footer>
-
-
     
-    
+    <!-- Script tidio : assistant IA -->
+     
+
+    <!-- EmailJS SDK -->
+     <!-- Le SDK c'est le lien de connexion entre notre page web et la gestion des emails -->
+        <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+        <!-- code javascript d'envoi E-mail -->
+        <script>
+            emailjs.init({
+                publicKey: "x4bsQNr6RkAXjVRi9"
+            });// ta clé publique
+
+            document.getElementById("contact-form").addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const form = this;
+
+                // 1️⃣ Envoi à l'ADMIN
+                emailjs.sendForm("service_m2zkdxk", "template_0468zmx", form)
+                    .then(() => {
+                        // 2️⃣ Envoi à l'UTILISATEUR
+                        return emailjs.sendForm("service_m2zkdxk", "template_cg589x3", form);
+                    })
+                    .then(() => {
+                        alert("Message envoyé ! Vous recevrez aussi un email de confirmation");
+                    })
+                    .catch((error) => {
+                        console.log("Status :", error.status);
+                        console.log("Text :", error.text);
+                        console.log(error);
+                        alert(error.text);
+                    });
+            });
+        </script>
 </body>
-</html>
